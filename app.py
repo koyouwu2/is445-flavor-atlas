@@ -32,7 +32,6 @@ SECONDARY = "#D8D2BF"
 
 
 # Human-recorded audio component
-# Audio must be triggered by a real user interaction.
 
 spoken_bubbles = components.declare_component(
     "atlas_spoken_bubbles",
@@ -51,8 +50,6 @@ def spoken_family_picker(families):
 
     spec = family_spec(families)
 
-    # Keep chart background consistent with the website.
-
     spec["background"] = "transparent"
 
     # One parameter controls the highlighted bubble
@@ -68,8 +65,6 @@ def spoken_family_picker(families):
             "value": "Floral"
         }
     ]
-
-    # Updated bubble outline colors
 
     circle["encoding"]["stroke"] = {
         "condition": {
@@ -161,8 +156,11 @@ def render_flavor_atlas():
     st.header("What's your type?")
 
     st.write(
-        "Start with a flavor you enjoy. "
-        "and how often they appear in the catalog."
+        "Tea can taste floral, fruity, roasted, or even woody. "
+        "Select a circle to explore a flavor family and discover "
+        "how often its individual notes appear in the catalog. "
+        "Larger circles represent flavors found in more teas, "
+        "not stronger flavors."
     )
 
     st.caption(
@@ -203,6 +201,7 @@ def render_flavor_atlas():
         )
 
         st.subheader(family)
+
 
         # Selected flavor statistics
 
@@ -256,8 +255,6 @@ def render_flavor_atlas():
                 family,
                 query
             )
-
-            # Remove the old white chart background.
 
             chart_spec["background"] = "transparent"
 
@@ -397,6 +394,7 @@ def render_flavor_atlas():
 
 
     # Save information for the team ranking chart.
+    # These variables are not displayed to the public.
 
     st.session_state["selected_flavor_keys"] = keys
 
@@ -409,24 +407,48 @@ def render_flavor_atlas():
     )
 
 
+    # Display different messages depending on
+    # whether preferences have been selected.
+
+    if keys:
+
+        shortlist_label = "teas match at least one preference"
+
+        shortlist_detail = (
+            f"out of {len(df)} catalog records"
+        )
+
+    else:
+
+        shortlist_label = "teas to explore"
+
+        shortlist_detail = (
+            "Select a flavor to start your shortlist"
+        )
+
+
     # Display matching tea statistics.
 
     st.markdown(
         f'<div class="stat-line">'
         f'<strong>{len(matched)}</strong>'
         f'<span>'
-        f'teas match at least one preference<br>'
-        f'out of {len(df)} catalog records'
+        f'{shortlist_label}<br>'
+        f'{shortlist_detail}'
         f'</span>'
         f'</div>',
         unsafe_allow_html=True
     )
 
-    st.caption(
-        "Any single selection counts as a match. "
-        f"Empty list returns all {len(df)} records. "
-        "Feeds the team ranking chart — "
-        "it is not a compatibility score."
+
+    # Explain how the shortlist works.
+
+    st.write(
+        "Your shortlist is a starting point for discovery. "
+        "Each tea is included if it contains at least one of "
+        "your selected flavor preferences. "
+        "A match does not measure flavor strength "
+        "or predict how much you will enjoy a tea."
     )
 
 
@@ -461,19 +483,46 @@ def render_flavor_atlas():
     st.subheader("What the catalog tells us")
 
 
-    # Find the most frequently occurring flavor family.
+    # Calculate flavor statistics dynamically.
 
     top = families.sort_values(
         "tea_count",
         ascending=False
     ).iloc[0]
 
+    floral = families.loc[
+        families["family"].eq("Floral")
+    ].iloc[0]
+
+    mineral = families.loc[
+        families["family"].eq("Mineral & savory")
+    ].iloc[0]
+
+
+    # Data storytelling — paragraph 1
+
     st.write(
-        f"{top['family']} leads the catalog "
-        f"at {top['percent']:.0f}% of teas. "
-        "Most records carry more than one note, "
-        "so families overlap and the percentages "
-        "will not add up to 100%."
+        f"{top['family']} is the most common flavor family, "
+        f"appearing in {top['percent']:.1f}% of the teas "
+        "in this catalog. "
+        f"Floral notes appear in {floral['percent']:.1f}%, "
+        "while mineral and savory notes appear in only "
+        f"{mineral['percent']:.1f}%. "
+        "If you want to try something less common in this "
+        "collection, exploring a smaller circle is a "
+        "good place to start."
+    )
+
+
+    # Data storytelling — paragraph 2
+
+    st.write(
+        "A single tea may have several flavor notes, "
+        "such as floral and sweet, so the families overlap "
+        "and their percentages do not add up to 100%. "
+        "These numbers describe the teas in this "
+        "particular catalog, not the popularity of "
+        "flavors or all Chinese teas."
     )
 
 
@@ -548,7 +597,7 @@ if __name__ == "__main__":
     )
 
 
-    # Additional color consistency
+    # Additional color consistency.
     # Matches the warm beige editorial theme.
 
     st.markdown(
@@ -629,7 +678,7 @@ if __name__ == "__main__":
     st.markdown(
         '<div class="masthead">'
         '<span>IS 445 · Chinese tea catalog</span>'
-        '<span>Supporting chart 1</span>'
+        '<span>Find your perfect match</span>'
         '</div>'
 
         '<h1 class="hero">'
@@ -645,22 +694,13 @@ if __name__ == "__main__":
     )
 
 
-    # Project team and individual contribution
+    # Project team — names only
 
     st.caption(
         "Wonyoung Kim · Manpreet Dhillon · Koyou Wu"
     )
 
 
-    # Render Supporting Chart 1.
+    # Render the flavor atlas.
 
     render_flavor_atlas()
-
-
-    # Prototype information
-
-    st.caption(
-        "Individual prototype · "
-        "Ranking and comparison charts "
-        "will be integrated by the team."
-    )
