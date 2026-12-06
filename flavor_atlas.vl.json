@@ -1,0 +1,326 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {
+    "values": [
+      {
+        "family": "Floral",
+        "tea_count": 66,
+        "percent": 48.5,
+        "col": 0,
+        "row": 0
+      },
+      {
+        "family": "Fruity",
+        "tea_count": 36,
+        "percent": 26.5,
+        "col": 1,
+        "row": 0
+      },
+      {
+        "family": "Sweet",
+        "tea_count": 85,
+        "percent": 62.5,
+        "col": 2,
+        "row": 0
+      },
+      {
+        "family": "Nutty & grain",
+        "tea_count": 32,
+        "percent": 23.5,
+        "col": 0,
+        "row": 1
+      },
+      {
+        "family": "Roasted & smoky",
+        "tea_count": 18,
+        "percent": 13.2,
+        "col": 1,
+        "row": 1
+      },
+      {
+        "family": "Earthy & woody",
+        "tea_count": 19,
+        "percent": 14.0,
+        "col": 2,
+        "row": 1
+      },
+      {
+        "family": "Vegetal & herbal",
+        "tea_count": 25,
+        "percent": 18.4,
+        "col": 0,
+        "row": 2
+      },
+      {
+        "family": "Mineral & savory",
+        "tea_count": 12,
+        "percent": 8.8,
+        "col": 1,
+        "row": 2
+      },
+      {
+        "family": "Taste & mouthfeel",
+        "tea_count": 42,
+        "percent": 30.9,
+        "col": 2,
+        "row": 2
+      },
+      {
+        "family": "Other descriptors",
+        "tea_count": 34,
+        "percent": 25.0,
+        "col": 0,
+        "row": 3
+      }
+    ]
+  },
+  "width": 560,
+  "height": 540,
+  "background": "#F7F4EC",
+  "layer": [
+    {
+      "name": "family_marks",
+      "params": [
+        {
+          "name": "family_pick",
+          "select": {
+            "type": "point",
+            "fields": [
+              "family"
+            ],
+            "on": "click",
+            "toggle": false,
+            "clear": "dblclick"
+          }
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "cursor": "pointer",
+        "opacity": 1,
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "col",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -0.55,
+              2.55
+            ],
+            "nice": false,
+            "zero": false
+          },
+          "axis": null
+        },
+        "y": {
+          "field": "row",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              3.75,
+              -0.55
+            ],
+            "nice": false,
+            "zero": false
+          },
+          "axis": null
+        },
+        "size": {
+          "field": "tea_count",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              85
+            ],
+            "range": [
+              0,
+              4600
+            ]
+          },
+          "legend": null
+        },
+        "color": {
+          "field": "family",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Floral",
+              "Fruity",
+              "Sweet",
+              "Nutty & grain",
+              "Roasted & smoky",
+              "Earthy & woody",
+              "Vegetal & herbal",
+              "Mineral & savory",
+              "Taste & mouthfeel",
+              "Other descriptors"
+            ],
+            "range": [
+              "#A65B78",
+              "#C77A46",
+              "#BF9338",
+              "#997443",
+              "#835F53",
+              "#726B58",
+              "#63834E",
+              "#4B828A",
+              "#8073A4",
+              "#9A9283"
+            ]
+          },
+          "legend": null
+        },
+        "stroke": {
+          "condition": {
+            "param": "family_pick",
+            "empty": false,
+            "value": "#263F32"
+          },
+          "value": "#F7F4EC"
+        },
+        "tooltip": [
+          {
+            "field": "family",
+            "title": "Flavor family"
+          },
+          {
+            "field": "tea_count",
+            "type": "quantitative",
+            "title": "Distinct teas"
+          },
+          {
+            "field": "percent",
+            "type": "quantitative",
+            "title": "Catalog share (%)",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "dy": 57,
+        "fontSize": 11,
+        "fontWeight": "normal",
+        "color": "#263F32"
+      },
+      "encoding": {
+        "x": {
+          "field": "col",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -0.55,
+              2.55
+            ],
+            "nice": false,
+            "zero": false
+          },
+          "axis": null
+        },
+        "y": {
+          "field": "row",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              3.75,
+              -0.55
+            ],
+            "nice": false,
+            "zero": false
+          },
+          "axis": null
+        },
+        "text": {
+          "field": "tea_count",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "family",
+            "title": "Flavor family"
+          },
+          {
+            "field": "tea_count",
+            "type": "quantitative",
+            "title": "Distinct teas"
+          },
+          {
+            "field": "percent",
+            "type": "quantitative",
+            "title": "Catalog share (%)",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "dy": 43,
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "color": "#263F32"
+      },
+      "encoding": {
+        "x": {
+          "field": "col",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -0.55,
+              2.55
+            ],
+            "nice": false,
+            "zero": false
+          },
+          "axis": null
+        },
+        "y": {
+          "field": "row",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              3.75,
+              -0.55
+            ],
+            "nice": false,
+            "zero": false
+          },
+          "axis": null
+        },
+        "text": {
+          "field": "family",
+          "type": "nominal"
+        },
+        "tooltip": [
+          {
+            "field": "family",
+            "title": "Flavor family"
+          },
+          {
+            "field": "tea_count",
+            "type": "quantitative",
+            "title": "Distinct teas"
+          },
+          {
+            "field": "percent",
+            "type": "quantitative",
+            "title": "Catalog share (%)",
+            "format": ".1f"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "Arial"
+  }
+}
