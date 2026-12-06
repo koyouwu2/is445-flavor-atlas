@@ -399,28 +399,28 @@ def family_spec(families, active=None):
     # Flavor name layer
 
     labels = {
-        'mark': {
-            'type': 'text',
-            'dy': 43,
-            'baseline': 'top',
-            'fontSize': 13,
-            'lineBreak': '\n',
-            'lineHeight': 16,
-            'fontWeight': 500,
-            'color': INK
+    'mark': {
+        'type': 'text',
+        'dy': 43,
+        'baseline': 'top',
+        'fontSize': 13,
+        'lineBreak': '\n',
+        'lineHeight': 16,
+        'fontWeight': 'bold',
+        'color': INK
+    },
+
+    'encoding': {
+        **base,
+
+        'text': {
+            'field': 'label',
+            'type': 'nominal'
         },
 
-        'encoding': {
-            **base,
-
-            'text': {
-                'field': 'label',
-                'type': 'nominal'
-            },
-
-            'tooltip': tips
-        }
+        'tooltip': tips
     }
+}
 
 
     # Combine the visualization layers
