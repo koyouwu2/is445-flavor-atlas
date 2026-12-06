@@ -403,10 +403,10 @@ def family_spec(families, active=None):
         'type': 'text',
         'dy': 43,
         'baseline': 'top',
-        'fontSize': 13,
+        'fontSize': 14,
         'lineBreak': '\n',
         'lineHeight': 16,
-        'fontWeight': 'bold',
+        'fontWeight': '700',
         'color': INK
     },
 
