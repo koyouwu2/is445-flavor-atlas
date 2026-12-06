@@ -1,20 +1,10 @@
 /* AI-assisted redesign: editorial tea field guide.
    Chart colors carry the data. */
 
-
-/* 1. Custom editorial font */
-
-@font-face {
-    font-family: "Astralaga";
-    src: url("/app/static/Astralaga-Regular.ttf")
-         format("truetype");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
+/* Astralaga is loaded through .streamlit/config.toml */
 
 
-/* 2. Website color palette */
+/* 1. Website color palette */
 
 :root {
     color-scheme: light;
@@ -30,7 +20,7 @@
 }
 
 
-/* 3. Main website layout */
+/* 2. Main website layout */
 
 .stApp {
     background: var(--paper);
@@ -50,7 +40,7 @@
 }
 
 
-/* 4. Editorial masthead and section dividers */
+/* 3. Editorial masthead and section dividers */
 
 .masthead,
 .section-rule {
@@ -78,20 +68,38 @@
 }
 
 
+/* 4. All headings — Astralaga */
+
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h1 [data-heading-text],
+.stApp h2 [data-heading-text],
+.stApp h3 [data-heading-text],
+.stApp .hero,
+.stApp .hero em {
+    font-family: var(--heading-font) !important;
+
+    font-weight: 400 !important;
+
+    color: var(--ink) !important;
+}
+
+.stApp h1,
+.stApp h2,
+.stApp h3 {
+    letter-spacing: -.015em;
+}
+
+
 /* 5. Main website title */
 
 .stApp .hero {
-    font-family: var(--heading-font) !important;
-
     font-size: clamp(2.8rem, 6vw, 5.4rem) !important;
-
-    font-weight: 400 !important;
 
     line-height: 1.1 !important;
 
     letter-spacing: -.035em;
-
-    color: var(--ink) !important;
 
     margin: 1.4rem 0 .65rem !important;
 
@@ -99,15 +107,29 @@
 }
 
 .stApp .hero em {
-    font-family: var(--heading-font) !important;
-
-    font-weight: 400 !important;
-
     font-style: italic !important;
 }
 
 
-/* 6. Website introduction */
+/* 6. Section headings */
+
+.stApp h2 {
+    font-size: clamp(1.9rem, 3vw, 2.55rem) !important;
+
+    line-height: 1.2;
+}
+
+
+/* Smaller section headings and flavor titles */
+
+.stApp h3 {
+    font-size: 1.7rem !important;
+
+    line-height: 1.25;
+}
+
+
+/* 7. Website introduction */
 
 .intro {
     max-width: 42rem;
@@ -119,45 +141,6 @@
     line-height: 1.65;
 
     margin: 0 0 .45rem;
-}
-
-
-/* 7. All section headings — Astralaga */
-
-.stApp h1,
-.stApp h2,
-.stApp h3,
-[data-testid="stHeading"] h1,
-[data-testid="stHeading"] h2,
-[data-testid="stHeading"] h3,
-[data-testid="stMarkdownContainer"] h1,
-[data-testid="stMarkdownContainer"] h2,
-[data-testid="stMarkdownContainer"] h3 {
-    font-family: var(--heading-font) !important;
-
-    color: var(--ink) !important;
-
-    font-weight: 400 !important;
-
-    letter-spacing: -.015em;
-}
-
-
-/* Main section headings */
-
-[data-testid="stMarkdownContainer"] h2 {
-    font-size: clamp(1.9rem, 3vw, 2.55rem);
-
-    line-height: 1.2;
-}
-
-
-/* Smaller section headings and flavor titles */
-
-[data-testid="stMarkdownContainer"] h3 {
-    font-size: 1.7rem;
-
-    line-height: 1.25;
 }
 
 
@@ -192,7 +175,8 @@
     margin: .25rem 0 .3rem;
 }
 
-/* Keep the original serif font for numerical values */
+
+/* Keep Georgia for numerical values */
 
 .stat-line strong {
     font-family: Georgia, serif;
@@ -316,18 +300,4 @@ hr {
         font-size: clamp(2.8rem, 9vw, 4rem) !important;
     }
 
-}
-
-/* Force Astralaga on all heading elements */
-
-.stApp h1,
-.stApp h2,
-.stApp h3,
-.stApp h1 *,
-.stApp h2 *,
-.stApp h3 *,
-.stApp .hero,
-.stApp .hero * {
-    font-family: "Astralaga", serif !important;
-    font-weight: 400 !important;
 }
