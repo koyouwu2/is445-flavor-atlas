@@ -276,6 +276,7 @@ def family_spec(families, active=None):
         }
     ]
 
+
     # Bubble layer
 
     circle = {
@@ -340,7 +341,9 @@ def family_spec(families, active=None):
         }
     }
 
+
     # Tea count layer
+    # Used for the middle and bottom rows with two-line labels.
 
     count = {
         'mark': {
@@ -363,6 +366,35 @@ def family_spec(families, active=None):
             'tooltip': tips
         }
     }
+
+
+    # Top-row tea counts
+    # Single-line labels need 16 fewer pixels of spacing.
+
+    count_top = {
+        **count,
+
+        'transform': [
+            {
+                'filter': 'datum.row === 0'
+            }
+        ],
+
+        'mark': {
+            **count['mark'],
+            'dy': 65
+        }
+    }
+
+
+    # Keep the original count spacing for two-line labels.
+
+    count['transform'] = [
+        {
+            'filter': 'datum.row !== 0'
+        }
+    ]
+
 
     # Flavor name layer
 
@@ -390,7 +422,8 @@ def family_spec(families, active=None):
         }
     }
 
-    # Combine the three layers
+
+    # Combine the visualization layers
 
     return {
         '$schema': (
@@ -404,13 +437,14 @@ def family_spec(families, active=None):
         'width': 560,
         'height': 480,
 
-        # Transparent background matches the website
+        # Transparent background matches the website.
 
         'background': 'transparent',
 
         'layer': [
             circle,
             count,
+            count_top,
             labels
         ],
 
@@ -454,7 +488,7 @@ def detail_spec(detail, family, query=''):
             'step': 29
         },
 
-        # Transparent background matches the website
+        # Transparent background matches the website.
 
         'background': 'transparent',
 
