@@ -189,7 +189,7 @@ def render_flavor_atlas():
 
         st.caption(
             "Select a circle or use the keyboard menu. "
-            "Narration recorded by Koyou Wu."
+    
         )
 
 
