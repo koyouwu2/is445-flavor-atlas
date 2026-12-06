@@ -186,11 +186,6 @@ def render_flavor_atlas():
 
         family = spoken_family_picker(families)
 
-        st.caption(
-
-    
-        )
-
 
     # Right column — Flavor detail chart
 
