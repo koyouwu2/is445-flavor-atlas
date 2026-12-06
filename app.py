@@ -564,27 +564,27 @@ def render_flavor_atlas():
         )
 
 
-    # Dataset source and AI disclosure
+       # Dataset source and AI disclosure
 
-   st.markdown(
-    "**Data source:** "
-    "[China Tea House](https://chinatea.house/dataset/)."
-)
+    st.markdown(
+        "**Data source:** "
+        "[China Tea House](https://chinatea.house/dataset/)."
+    )
 
-st.markdown(
-    "**Visualizations:** Original visualizations created "
-    "by our project team using Vega-Lite. "
-    "[Visualization code]"
-    "(https://github.com/koyouwu2/is445-FP3-Youre-My-Cup-of-Tea/blob/main/flavor_atlas.py) · "
-    "[Streamlit source code]"
-    "(https://github.com/koyouwu2/is445-FP3-Youre-My-Cup-of-Tea/blob/main/app.py)"
-)
+    st.markdown(
+        "**Visualizations:** Original visualizations created "
+        "by our project team using Vega-Lite. "
+        "[Visualization code]"
+        "(https://github.com/koyouwu2/is445-FP3-Youre-My-Cup-of-Tea/blob/main/flavor_atlas.py) · "
+        "[Streamlit source code]"
+        "(https://github.com/koyouwu2/is445-FP3-Youre-My-Cup-of-Tea/blob/main/app.py)"
+    )
 
-st.markdown(
-    "**AI disclosure:** "
-    "[AI assistance and references]"
-    "(https://github.com/koyouwu2/is445-FP3-Youre-My-Cup-of-Tea/blob/main/AI_DISCLOSURE.md)"
-)
+    st.markdown(
+        "**AI disclosure:** "
+        "[AI assistance and references]"
+        "(https://github.com/koyouwu2/is445-FP3-Youre-My-Cup-of-Tea/blob/main/AI_DISCLOSURE.md)"
+    )
 
 
     # Return the user's preferences for team integration.
