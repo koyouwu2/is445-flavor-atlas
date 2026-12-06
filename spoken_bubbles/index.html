@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Interactive flavor families</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --paper: #EAE5D6;
+            --ink: #302B23;
+            --muted: #6B6252;
+            --line: #C9C1AE;
+            --accent: #514A37;
+            --secondary: #D8D2BF;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: auto;
+            min-height: 0;
+            overflow: hidden;
+            background: var(--paper);
+        }
+
+        body {
+            color: var(--ink);
+            font: 14px/1.5 Arial, sans-serif;
+        }
+
+        #content {
+            display: flow-root;
+            width: 100%;
+            padding: 0 2px 10px;
+            background: transparent;
+        }
+
+        /* Bubble chart */
+
+        #chart {
+            width: 100%;
+            overflow-x: auto;
+            margin: 12px 0 6px;
+            background: transparent;
+        }
+
+        #chart svg {
+            max-width: 100%;
+            background: transparent;
+        }
+
+        #chart .vega-embed {
+            background: transparent;
+        }
+
+        /* Buttons and selection menus */
+
+        label {
+            display: block;
+            margin: 6px 0;
+        }
+
+        select, button {
+            font: inherit;
+            color: var(--ink);
+            background: var(--paper);
+            border: 1px solid #938875;
+            border-radius: 3px;
+            padding: 8px 10px;
+            min-height: 40px;
+        }
+
+        select {
+            max-width: 100%;
+            width: 100%;
+        }
+
+        button {
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        button:hover {
+            background: var(--secondary);
+        }
+
+        /* Keyboard accessibility */
+
+        input:focus-visible,
+        button:focus-visible,
+        select:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        #status, #error {
+            margin: 7px 0;
+            line-height: 1.5;
+        }
+
+        #error {
+            color: #8A3028;
+        }
+
+        #error:empty {
+            display: none;
+        }
+
+        small {
+            display: block;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        /* Voice accessibility */
+
+        #voice {
+            width: 18px;
+            height: 18px;
+            vertical-align: middle;
+            accent-color: var(--accent);
+        }
+
+        #volume {
+            width: 100px;
+            vertical-align: middle;
+            accent-color: var(--accent);
+        }
+
+        .voice-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .voice-header label {
+            margin: 0;
+        }
+
+        .voice-header button {
+            min-height: 38px;
+        }
+
+        #audio-settings {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin: 9px 0 2px;
+        }
+
+        #audio-settings label {
+            margin: 0;
+        }
+
+        details {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        summary {
+            cursor: pointer;
+            color: var(--muted);
+            padding: 4px 0;
+        }
+
+        #chart[aria-hidden=true] {
+            outline: none;
+        }
+
+        #status {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        #volume-label {
+            font-size: 13px;
+        }
+
+        #keyboard-label {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        #voice-section {
+            border-top: 1px solid var(--line);
+            padding-top: 9px;
+        }
+
+        /* Responsive layout */
+
+        @media (max-width: 400px) {
+
+            button {
+                font-size: 13px;
+                padding: 7px 9px;
+            }
+
+            .voice-header {
+                align-items: flex-start;
+            }
+
+            #audio-settings {
+                gap: 6px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<main id="content">
+
+    <!-- Voice accessibility controls -->
+
+    <section id="voice-section" aria-label="Voice accessibility">
+
+        <div class="voice-header">
+
+            <label>
+                <input id="voice" type="checkbox">
+                Speak selected flavors
+            </label>
+
+            <button id="intro" type="button">
+                Listen to instructions
+            </button>
+
+        </div>
+
+        <small>
+            Optional recorded narration.
+            No sound plays until you choose it.
+        </small>
+
+        <details id="voice-options">
+
+            <summary>Voice controls</summary>
+
+            <div id="audio-settings">
+
+                <label id="volume-label" for="volume">
+                    Volume
+                </label>
+
+                <input
+                    id="volume"
+                    type="range"
+                    min="0"
+                    max="1"
+                    step="0.05"
+                    value="0.8"
+                >
+
+                <button id="replay" type="button">
+                    Replay selection
+                </button>
+
+                <button id="stop" type="button">
+                    Stop
+                </button>
+
+            </div>
+
+        </details>
+
+    </section>
+
+
+    <!-- Interactive bubble chart -->
+
+    <div id="chart" aria-hidden="true"></div>
+
+
+    <!-- Keyboard-accessible alternative -->
+
+    <label id="keyboard-label" for="family">
+        Choose a flavor family (keyboard alternative)
+    </label>
+
+    <select
+        id="family"
+        aria-describedby="status"
+    ></select>
+
+    <p
+        id="status"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+    ></p>
+
+    <p
+        id="error"
+        role="status"
+    ></p>
+
+</main>
+
+
+<script>
+
+    // AI-assisted component.
+    // Direct user-gesture audio, no autoplay on render.
+
+    const $ = id => document.getElementById(id);
+
+    const send = (type, data = {}) =>
+        window.parent.postMessage(
+            {
+                isStreamlitMessage: true,
+                type,
+                ...data
+            },
+            '*'
+        );
+
+
+    // 1. Automatically adjust iframe height
+    // Measure actual content instead of the iframe viewport.
+
+    let lastHeight = 0;
+    let resizePending = false;
+
+    function resize() {
+
+        if (resizePending) return;
+
+        resizePending = true;
+
+        requestAnimationFrame(() => {
+
+            resizePending = false;
+
+            const height = Math.ceil(
+                $('content').getBoundingClientRect().height
+            );
+
+            if (height > 0 && height !== lastHeight) {
+
+                lastHeight = height;
+
+                send(
+                    'streamlit:setFrameHeight',
+                    { height }
+                );
+            }
+        });
+    }
+
+
+    // 2. Component state
+
+    let rows = [];
+    let current = null;
+    let view = null;
+    let chartKey = '';
+    let loading = false;
+    let revision = 0;
+    let spec = null;
+    let playToken = 0;
+
+
+    // 3. Human-recorded voice playback
+
+    const player = new Audio();
+
+    player.preload = 'auto';
+
+
+    function stopVoice() {
+
+        playToken++;
+
+        player.pause();
+        player.currentTime = 0;
+    }
+
+
+    function playRecording(file) {
+
+        stopVoice();
+
+        const token = playToken;
+
+        player.src = file;
+
+        player.volume = Number(
+            $('volume').value
+        );
+
+        player.play()
+
+            .then(() => {
+
+                if (token === playToken) {
+
+                    $('error').textContent = '';
+
+                    resize();
+                }
+
+            })
+
+            .catch(() => {
+
+                if (token === playToken) {
+
+                    $('error').textContent =
+                        'Recording could not play. Try again or use the written information.';
+
+                    resize();
+                }
+
+            });
+    }
+
+
+    // Read the selected flavor aloud
+
+    function announce(family) {
+
+        const record = rows.find(
+            x => x.family === family
+        );
+
+        if (record && record.audio) {
+
+            playRecording(record.audio);
+        }
+    }
+
+
+    // Introduction recording
+
+    $('intro').onclick = () => {
+
+        playRecording('introduction.wav');
+    };
+
+
+    // 4. Handle flavor selection
+
+    function choose(
+        family,
+        notify = true,
+        speak = true
+    ) {
+
+        const record = rows.find(
+            x => x.family === family
+        );
+
+        if (!record) return;
+
+        current = family;
+
+        $('family').value = family;
+
+
+        // Screen reader announcement
+
+        $('status').textContent =
+            `Selected: ${family}. ` +
+            `${record.tea_count} tea records, ` +
+            `${record.percent.toFixed(1)}% of the catalog.`;
+
+
+        // Highlight the selected bubble
+
+        if (view) {
+
+            try {
+
+                view.signal(
+                    'activeFamily',
+                    family
+                ).runAsync().catch(() => {
+                    // The keyboard menu remains usable.
+                });
+
+            } catch (error) {
+
+                // The keyboard menu remains usable.
+            }
+        }
+
+
+        // Play human-recorded narration if enabled
+
+        if (speak && $('voice').checked) {
+
+            announce(family);
+        }
+
+
+        // Send the selection to Streamlit
+        // Updates the linked drill-down chart.
+
+        if (notify) {
+
+            send(
+                'streamlit:setComponentValue',
+                {
+                    value: family,
+                    dataType: 'json'
+                }
+            );
+        }
+
+        resize();
+    }
+
+
+    // 5. Keyboard and audio controls
+
+    $('family').onchange = event => {
+
+        choose(event.target.value);
+    };
+
+
+    $('replay').onclick = () => {
+
+        if (current) {
+
+            $('voice').checked = true;
+
+            announce(current);
+        }
+    };
+
+
+    $('stop').onclick = stopVoice;
+
+
+    $('voice').onchange = () => {
+
+        if (!$('voice').checked) {
+
+            stopVoice();
+        }
+    };
+
+
+    $('volume').oninput = () => {
+
+        player.volume = Number(
+            $('volume').value
+        );
+    };
+
+
+    // 6. Render the Vega-Lite bubble chart
+
+    function renderChart() {
+
+        if (
+            !spec ||
+            loading ||
+            typeof vegaEmbed === 'undefined'
+        ) return;
+
+
+        const key = JSON.stringify(spec);
+
+        if (key === chartKey) return;
+
+        chartKey = key;
+
+        loading = true;
+
+
+        const token = ++revision;
+
+        const s = JSON.parse(key);
+
+
+        // Responsive chart width
+
+        s.width = 'container';
+
+
+        // IMPORTANT:
+        // Remove the old white chart background.
+
+        s.background = 'transparent';
+
+
+        s.autosize = {
+            type: 'fit-x',
+            contains: 'padding'
+        };
+
+
+        // Display chart
+
+        vegaEmbed(
+            '#chart',
+            s,
+            {
+                actions: false,
+                renderer: 'svg',
+                tooltip: true
+            }
+        )
+
+        .then(result => {
+
+            if (token !== revision) {
+
+                result.view.finalize();
+
+                return;
+            }
+
+            view = result.view;
+
+            view.signal(
+                'activeFamily',
+                current
+            ).runAsync();
+
+
+            // Click a bubble to update the chart
+            // and play the corresponding recording.
+
+            view.addEventListener(
+                'click',
+                (event, item) => {
+
+                    const family =
+                        item?.datum?.family;
+
+                    if (family) {
+
+                        choose(family);
+                    }
+                }
+            );
+
+        })
+
+        .catch(error => {
+
+            $('error').textContent =
+                'Chart could not load. Use the family menu instead.';
+
+            chartKey = '';
+
+        })
+
+        .finally(() => {
+
+            loading = false;
+
+            resize();
+        });
+    }
+
+
+    // 7. Receive data from Streamlit
+
+    window.addEventListener(
+        'message',
+        event => {
+
+            if (
+                event.source !== window.parent ||
+                event.data?.type !== 'streamlit:render'
+            ) return;
+
+
+            const args = event.data.args;
+
+            const next = args.rows || [];
+
+
+            if (
+                JSON.stringify(rows) !==
+                JSON.stringify(next)
+            ) {
+
+                rows = next;
+
+
+                $('family').replaceChildren(
+
+                    ...rows.map(record =>
+
+                        new Option(
+
+                            `${record.family} — ` +
+                            `${record.tea_count} teas ` +
+                            `(${record.percent.toFixed(1)}%)`,
+
+                            record.family
+                        )
+                    )
+                );
+            }
+
+
+            spec = args.spec;
+
+
+            choose(
+
+                current &&
+                rows.some(
+                    record => record.family === current
+                )
+
+                ? current
+                : args.initial,
+
+                false,
+                false
+            );
+
+
+            renderChart();
+
+            resize();
+        }
+    );
+
+
+    // 8. Keep the iframe height consistent
+
+    new ResizeObserver(resize)
+        .observe($('content'));
+
+
+    $('voice-options').addEventListener(
+        'toggle',
+        resize
+    );
+
+
+    window.addEventListener(
+        'resize',
+        resize
+    );
+
+
+    // Notify Streamlit that the component is ready.
+
+    send(
+        'streamlit:componentReady',
+        { apiVersion: 1 }
+    );
+
+    resize();
+
+</script>
+
+
+<!-- Vega-Lite visualization libraries -->
+
+<script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+
+
+<script>
+
+    renderChart();
+
+    if (typeof vegaEmbed === 'undefined') {
+
+        $('error').textContent =
+            'Chart libraries unavailable. ' +
+            'The keyboard menu and spoken labels still work.';
+
+        resize();
+    }
+
+</script>
+
+</body>
+
+</html>
