@@ -7,4 +7,11 @@ primaryColor = "#514A37"
 backgroundColor = "#EAE5D6"
 secondaryBackgroundColor = "#D8D2BF"
 textColor = "#302B23"
-font = "sans serif"
+font = "sans-serif"
+headingFont = "Astralaga"
+
+[[theme.fontFaces]]
+family = "Astralaga"
+url = "app/static/Astralaga-Regular.ttf"
+weight = 400
+style = "normal"
