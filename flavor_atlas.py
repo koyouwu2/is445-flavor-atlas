@@ -406,7 +406,7 @@ def family_spec(families, active=None):
         'fontSize': 14,
         'lineBreak': '\n',
         'lineHeight': 16,
-        'fontWeight': '450',
+        'fontWeight': '550',
         'color': INK
     },
 
