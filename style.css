@@ -317,3 +317,17 @@ hr {
     }
 
 }
+
+/* Force Astralaga on all heading elements */
+
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h1 *,
+.stApp h2 *,
+.stApp h3 *,
+.stApp .hero,
+.stApp .hero * {
+    font-family: "Astralaga", serif !important;
+    font-weight: 400 !important;
+}
