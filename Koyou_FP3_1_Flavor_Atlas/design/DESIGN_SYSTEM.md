@@ -1,0 +1,2 @@
+# Flavor Atlas design
+Rice paper #F7F4EC, ink green #263F32, muted text #52634F. Georgia editorial headings, Arial chart labels. Bubbles use the existing family palette and area proportional to tea count. Label each bubble outside its circle, provide a keyboard menu, detail bars and explicit count/percentage. Audio is optional, no autoplay. The SVG is a static layout reference for Figma; chart data and behavior are implemented in Vega-Lite and Streamlit. Check focus indicators, text contrast, mobile layout, and audio controls before deployment.
