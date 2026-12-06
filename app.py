@@ -187,7 +187,7 @@ def render_flavor_atlas():
         family = spoken_family_picker(families)
 
         st.caption(
-            "Select a circle or use the keyboard menu. "
+
     
         )
 
