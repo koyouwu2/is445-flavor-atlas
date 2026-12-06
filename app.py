@@ -525,7 +525,15 @@ def render_flavor_atlas():
         "flavors or all Chinese teas."
     )
 
-
+    st.write(
+        "We use a bubble chart to make flavor exploration "
+        "more approachable and engaging. The area of each "
+        "circle represents the number of teas in that flavor "
+        "family, while distinct colors help readers differentiate "
+        "the categories. The linked horizontal bar chart "
+        "provides a more precise comparison of individual "
+        "flavor notes within each family."
+    )
     # Data methodology and limitations
 
     with st.expander(
@@ -558,12 +566,25 @@ def render_flavor_atlas():
 
     # Dataset source and AI disclosure
 
-    st.markdown(
-        "Data: [China Tea House]"
-        "(https://chinatea.house/dataset/). "
-        "AI-assisted — see AI_DISCLOSURE.md, "
-        "and the repo for code and references."
-    )
+   st.markdown(
+    "**Data source:** "
+    "[China Tea House](https://chinatea.house/dataset/)."
+)
+
+st.markdown(
+    "**Visualizations:** Original visualizations created "
+    "by our project team using Vega-Lite. "
+    "[Visualization code]"
+    "(https://github.com/koyouwu2/is445-FP3-Youre-My-Cup-of-Tea/blob/main/flavor_atlas.py) · "
+    "[Streamlit source code]"
+    "(https://github.com/koyouwu2/is445-FP3-Youre-My-Cup-of-Tea/blob/main/app.py)"
+)
+
+st.markdown(
+    "**AI disclosure:** "
+    "[AI assistance and references]"
+    "(https://github.com/koyouwu2/is445-FP3-Youre-My-Cup-of-Tea/blob/main/AI_DISCLOSURE.md)"
+)
 
 
     # Return the user's preferences for team integration.
