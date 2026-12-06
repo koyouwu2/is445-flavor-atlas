@@ -162,7 +162,6 @@ def render_flavor_atlas():
 
     st.write(
         "Start with a flavor you enjoy. "
-        "Select a circle to discover its notes "
         "and how often they appear in the catalog."
     )
 
