@@ -1,44 +1,285 @@
-/* AI-assisted redesign: editorial tea field guide; chart colors carry the data. */
+/* AI-assisted redesign: editorial tea field guide.
+   Chart colors carry the data. */
+
+
+/* 1. Custom editorial font */
+
+@font-face {
+    font-family: "Astralaga";
+    src: url("/app/static/Astralaga-Regular.ttf")
+         format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* 2. Website color palette */
+
 :root {
     color-scheme: light;
+
     --paper: #EAE5D6;
     --ink: #302B23;
     --muted: #6B6252;
     --line: #C9C1AE;
     --accent: #514A37;
+    --secondary: #D8D2BF;
+
+    --heading-font: "Astralaga", Georgia, serif;
 }
-.stApp { background:var(--paper); color:var(--ink); }
-[data-testid="stHeader"] { background:var(--paper); }
-.block-container { max-width:1200px; padding-top:3.25rem; padding-bottom:4rem; padding-left:clamp(1.1rem,4vw,3rem); padding-right:clamp(1.1rem,4vw,3rem); }
-.masthead,.section-rule { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem 1rem; color:var(--muted); font-size:.79rem; line-height:1.5; padding:.7rem 0; border-top:1px solid var(--line); }
-.masthead { border-bottom:1px solid var(--line); }
-.hero { font-family:Georgia,'Times New Roman',serif !important; font-size:clamp(2.8rem,6vw,5.4rem) !important; font-weight:400 !important; line-height:1.03 !important; letter-spacing:-.045em; color:var(--ink) !important; margin:1.4rem 0 .65rem !important; padding:0 !important; }
-.hero em { font-weight:400; }
-.intro { max-width:42rem; font-size:1.12rem; color:var(--muted); line-height:1.65; margin:0 0 .45rem; }
-.section-rule { margin-top:1.45rem; }
-.detail-kicker { color:var(--muted); font-size:.79rem; border-bottom:1px solid var(--line); padding:.6rem 0; margin-bottom:.15rem; }
-h1,h2,h3 { font-family:Georgia,'Times New Roman',serif !important; color:var(--ink) !important; font-weight:400 !important; letter-spacing:-.025em; }
-[data-testid="stMarkdownContainer"] h2 { font-size:clamp(1.9rem,3vw,2.55rem); line-height:1.15; }
-[data-testid="stMarkdownContainer"] h3 { font-size:1.7rem; }
-.stat-line { display:flex; gap:1.1rem; align-items:center; border-bottom:1px solid var(--line); padding:.25rem 0 1rem; margin:.25rem 0 .3rem; }
-.stat-line strong { font-family:Georgia,serif; font-weight:400; font-size:clamp(2.6rem,5vw,4rem); line-height:1; font-variant-numeric:tabular-nums; }
-.stat-line span { color:var(--muted); font-size:.88rem; line-height:1.55; }
-[data-testid="stCaptionContainer"] { color:var(--muted) !important; }
-[data-testid="stButton"] button { border:1px solid #87978A; border-radius:4px; min-height:42px; font-weight:500; }
-[data-testid="stButton"] button:hover:not(:disabled) { background:#E7EBE0; border-color:var(--accent); color:var(--ink); }
-[data-testid="stTextInput"] input { min-height:42px; }
-[data-testid="stExpander"] details { border:1px solid var(--line); border-radius:4px; }
-button:focus-visible, input:focus-visible, [role="combobox"]:focus-visible, summary:focus-visible { outline:3px solid #315C46 !important; outline-offset:2px; }
-hr { border-color:var(--line) !important; }
-@media (max-width:640px) { .block-container { padding-top:2.5rem; } .section-rule { margin-top:1rem; } .stat-line { gap:.75rem; } }
-/* Improve caption readability */
+
+
+/* 3. Main website layout */
+
+.stApp {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+[data-testid="stHeader"] {
+    background: var(--paper);
+}
+
+.block-container {
+    max-width: 1200px;
+    padding-top: 3.25rem;
+    padding-bottom: 4rem;
+    padding-left: clamp(1.1rem, 4vw, 3rem);
+    padding-right: clamp(1.1rem, 4vw, 3rem);
+}
+
+
+/* 4. Editorial masthead and section dividers */
+
+.masthead,
+.section-rule {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+
+    color: var(--muted);
+
+    font-size: .79rem;
+    line-height: 1.5;
+
+    padding: .7rem 0;
+
+    border-top: 1px solid var(--line);
+}
+
+.masthead {
+    border-bottom: 1px solid var(--line);
+}
+
+.section-rule {
+    margin-top: 1.45rem;
+}
+
+
+/* 5. Main website title */
+
+.stApp .hero {
+    font-family: var(--heading-font) !important;
+
+    font-size: clamp(2.8rem, 6vw, 5.4rem) !important;
+
+    font-weight: 400 !important;
+
+    line-height: 1.1 !important;
+
+    letter-spacing: -.035em;
+
+    color: var(--ink) !important;
+
+    margin: 1.4rem 0 .65rem !important;
+
+    padding: 0 !important;
+}
+
+.stApp .hero em {
+    font-family: var(--heading-font) !important;
+
+    font-weight: 400 !important;
+
+    font-style: italic !important;
+}
+
+
+/* 6. Website introduction */
+
+.intro {
+    max-width: 42rem;
+
+    font-size: 1.12rem;
+
+    color: var(--muted);
+
+    line-height: 1.65;
+
+    margin: 0 0 .45rem;
+}
+
+
+/* 7. All section headings — Astralaga */
+
+.stApp h1,
+.stApp h2,
+.stApp h3,
+[data-testid="stHeading"] h1,
+[data-testid="stHeading"] h2,
+[data-testid="stHeading"] h3,
+[data-testid="stMarkdownContainer"] h1,
+[data-testid="stMarkdownContainer"] h2,
+[data-testid="stMarkdownContainer"] h3 {
+    font-family: var(--heading-font) !important;
+
+    color: var(--ink) !important;
+
+    font-weight: 400 !important;
+
+    letter-spacing: -.015em;
+}
+
+
+/* Main section headings */
+
+[data-testid="stMarkdownContainer"] h2 {
+    font-size: clamp(1.9rem, 3vw, 2.55rem);
+
+    line-height: 1.2;
+}
+
+
+/* Smaller section headings and flavor titles */
+
+[data-testid="stMarkdownContainer"] h3 {
+    font-size: 1.7rem;
+
+    line-height: 1.25;
+}
+
+
+/* 8. Flavor detail section */
+
+.detail-kicker {
+    color: var(--muted);
+
+    font-size: .79rem;
+
+    border-bottom: 1px solid var(--line);
+
+    padding: .6rem 0;
+
+    margin-bottom: .15rem;
+}
+
+
+/* 9. Statistics and large numbers */
+
+.stat-line {
+    display: flex;
+
+    gap: 1.1rem;
+
+    align-items: center;
+
+    border-bottom: 1px solid var(--line);
+
+    padding: .25rem 0 1rem;
+
+    margin: .25rem 0 .3rem;
+}
+
+/* Keep the original serif font for numerical values */
+
+.stat-line strong {
+    font-family: Georgia, serif;
+
+    font-weight: 400;
+
+    font-size: clamp(2.6rem, 5vw, 4rem);
+
+    line-height: 1;
+
+    font-variant-numeric: tabular-nums;
+
+    color: var(--ink);
+}
+
+.stat-line span {
+    color: var(--muted);
+
+    font-size: .88rem;
+
+    line-height: 1.55;
+}
+
+
+/* 10. Captions and supporting information */
+
 [data-testid="stCaptionContainer"],
 [data-testid="stCaptionContainer"] p {
-    color: #6B6252 !important;
+    color: var(--muted) !important;
+
     opacity: 1 !important;
 }
 
-/* Keep chart backgrounds consistent */
+
+/* 11. Buttons */
+
+[data-testid="stButton"] button {
+    border: 1px solid #938875;
+
+    border-radius: 3px;
+
+    min-height: 42px;
+
+    font-weight: 500;
+
+    color: var(--ink);
+}
+
+[data-testid="stButton"] button:hover:not(:disabled) {
+    background: var(--secondary);
+
+    border-color: var(--accent);
+
+    color: var(--ink);
+}
+
+
+/* 12. Input fields */
+
+[data-testid="stTextInput"] input {
+    min-height: 42px;
+}
+
+
+/* 13. Expandable sections */
+
+[data-testid="stExpander"] details {
+    border: 1px solid var(--line);
+
+    border-radius: 3px;
+}
+
+
+/* 14. Keyboard accessibility */
+
+button:focus-visible,
+input:focus-visible,
+[role="combobox"]:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--accent) !important;
+
+    outline-offset: 2px;
+}
+
+
+/* 15. Transparent chart backgrounds */
+
 [data-testid="stVegaLiteChart"] {
     background: transparent !important;
 }
@@ -47,48 +288,32 @@ iframe {
     background: transparent !important;
 }
 
-/* Custom editorial heading font */
 
-@font-face {
-    font-family: "Astralaga";
-    src: url("app/static/Astralaga-Regular.woff")
-         format("woff");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
+/* 16. Horizontal dividers */
+
+hr {
+    border-color: var(--line) !important;
 }
 
-/* Main title and section headings */
 
-.hero,
-.hero em,
-.stApp h1,
-.stApp h2,
-.stApp h3,
-[data-testid="stHeading"] h1,
-[data-testid="stHeading"] h2,
-[data-testid="stHeading"] h3 {
-    font-family: "Astralaga", Georgia, serif !important;
-    font-weight: 400 !important;
-}
+/* 17. Responsive mobile layout */
 
-/* Main title */
+@media (max-width: 640px) {
 
-.hero {
-    letter-spacing: -0.035em;
-    line-height: 1.1;
-}
+    .block-container {
+        padding-top: 2.5rem;
+    }
 
-/* Preserve the italic title styling */
+    .section-rule {
+        margin-top: 1rem;
+    }
 
-.hero em {
-    font-style: italic;
-}
+    .stat-line {
+        gap: .75rem;
+    }
 
-/* Section headings */
+    .stApp .hero {
+        font-size: clamp(2.8rem, 9vw, 4rem) !important;
+    }
 
-.stApp h2,
-.stApp h3 {
-    letter-spacing: -0.015em;
-    line-height: 1.25;
 }
