@@ -46,3 +46,49 @@ hr { border-color:var(--line) !important; }
 iframe {
     background: transparent !important;
 }
+
+/* Custom editorial heading font */
+
+@font-face {
+    font-family: "Astralaga";
+    src: url("app/static/Astralaga-Regular.woff")
+         format("woff");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Main title and section headings */
+
+.hero,
+.hero em,
+.stApp h1,
+.stApp h2,
+.stApp h3,
+[data-testid="stHeading"] h1,
+[data-testid="stHeading"] h2,
+[data-testid="stHeading"] h3 {
+    font-family: "Astralaga", Georgia, serif !important;
+    font-weight: 400 !important;
+}
+
+/* Main title */
+
+.hero {
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+}
+
+/* Preserve the italic title styling */
+
+.hero em {
+    font-style: italic;
+}
+
+/* Section headings */
+
+.stApp h2,
+.stApp h3 {
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+}
