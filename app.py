@@ -654,8 +654,7 @@ if __name__ == "__main__":
     # Project team and individual contribution
 
     st.caption(
-        "Wonyoung Kim · Manpreet Dhillon · Koyou Wu | "
-        "Flavor atlas and narration by Koyou Wu"
+        "Wonyoung Kim · Manpreet Dhillon · Koyou Wu"
     )
 
 
